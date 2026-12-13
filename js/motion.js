@@ -134,12 +134,14 @@
     rows.forEach((li) => watch.observe(li));
   });
 
-  // contact: the name is up when the page ends
-  const evening = document.querySelector('.evening');
-  add((h) => {
-    const t = evening.getBoundingClientRect().top;
-    return clamp((h - t) / (html.scrollHeight - scrollY - t || 1));
-  }, setP(evening));
+  // contact: the name is up when the page ends. css/contact.css does it alone where view timelines exist
+  if (!CSS.supports('animation-timeline: view()')) {
+    const evening = document.querySelector('.evening');
+    add((h) => {
+      const t = evening.getBoundingClientRect().top;
+      return clamp((h - t) / (html.scrollHeight - scrollY - t || 1));
+    }, setP(evening));
+  }
 
   // the loop: it runs only while something is still catching up with the scroll
   let raf = 0,

@@ -52,6 +52,9 @@
   margin-top: calc(-1 * var(--lap));
   aspect-ratio: 16/8.2;
   --lap: 5vw;
+  /* the name blends with this box only, not with the whole page: hence its own copy of the colour behind it */
+  isolation: isolate;
+  background: #0a2c48;
 }
 
 .evening .shot {
@@ -145,16 +148,63 @@
   height: 16px;
 }
 
-/* motion: the name rises out of the sea as the page reaches its end, the way it went down at the top. --p, 0
-   to 1 */
-.m .evening .name {
-  translate: 0 calc(-50% + (1 - var(--p, 1)) * 11.2vw);
-  opacity: calc(0.1 + var(--p, 1) * 0.9);
+/* motion: the name rises out of the sea as the page reaches its end, the way it went down at the top. The
+   browser ties it to the scroll by itself, off the main thread, so the two cannot drift apart. It starts as
+   this box comes into view and lasts --run: the height of the box, which is also what is left of the page,
+   less 14px for scrollbars that take up room */
+.m .evening {
+  --run: calc(51.25vw - 14px);
+  view-timeline: --evening;
 }
 
 .m .evening .shot {
   transform-origin: 37% 60%;
-  scale: calc(1.12 - var(--p, 1) * 0.12);
+}
+
+/* Chrome takes an animation that has finished back to the main thread, and leaves it there. For the name that
+   would be a stutter on the way up: its last tenth stands still and lies past the end of the page, so it never
+   finishes. The photo must finish: only then is it drawn again at its final size, perfectly sharp */
+@supports (animation-timeline: view()) {
+  .m .evening :is(.name, .shot) {
+    animation: evening-sea linear both;
+    animation-timeline: --evening;
+    animation-range: cover 0px cover var(--run);
+  }
+  .m .evening .name {
+    animation-name: evening-name;
+    animation-range-end: cover calc(var(--run) / 0.9);
+  }
+}
+
+@keyframes evening-name {
+  0% {
+    transform: translateY(11.2vw);
+    opacity: 0.1;
+  }
+  90%,
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes evening-sea {
+  from {
+    scale: 1.12;
+  }
+}
+
+/* browsers without view timelines: js/motion.js writes --p, 0 to 1 */
+@supports not (animation-timeline: view()) {
+  .m .evening .name {
+    transform: translateY(calc((1 - var(--p, 1)) * 11.2vw));
+    opacity: calc(0.1 + var(--p, 1) * 0.9);
+    will-change: transform, opacity;
+  }
+  .m .evening .shot {
+    scale: calc(1.12 - var(--p, 1) * 0.12);
+    will-change: scale;
+  }
 }
 
 /* phone and tablet */
@@ -162,6 +212,9 @@
   /* the photo ends under the boat; the sea goes on as colour, and the last bar stands on it */
   .evening {
     aspect-ratio: 16/12.4;
+  }
+  .m .evening {
+    --run: calc(77.5vw - 14px);
   }
   .site-foot {
     margin-top: calc(-170px - env(safe-area-inset-bottom));
@@ -184,6 +237,9 @@
   .evening {
     aspect-ratio: 1064/1560;
     --lap: 24vw;
+  }
+  .m .evening {
+    --run: calc(146.6vw - 14px);
   }
   .evening .shot {
     aspect-ratio: 1064/1152;
