@@ -1,0 +1,181 @@
+/* Tokens, reset and the few things every section shares. One family (Archivo): expanded for display, normal
+   for reading. Gold marks what is ready: the season he is free, the certificates he holds. */
+
+:root {
+  /* colour */
+  --mist: #edf2f4;
+  --paper: #f9fbfb;
+  --ink: #0b2136;
+  --deep: #071b2e;
+  --sea: #0a5a8f;
+  --muted: #44586b;
+  --rule: #cdd8df;
+  --tint: #a9c2d6;
+  --foam: #d6e7f2;
+  --gold: #f5cb70;
+  --water: #2a94be; /* the hero photo's own blue, shown while it loads */
+  /* space */
+  --gut: clamp(18px, 3.2vw, 48px);
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 72px;
+  --sec: clamp(72px, 10vw, 144px);
+  --r: 14px;
+  --sheet: 28px;
+  /* motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --fast: 0.15s;
+  --base: 0.25s;
+  --slow: 0.45s;
+  /* type */
+  --t-small: 0.9rem;
+  --t-body: 1.0625rem;
+  --t-h3: clamp(1.5rem, 2.6vw, 2.2rem);
+  --t-h2: clamp(2rem, 4.6vw, 4rem);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+/* no bounce past the first and the last section. A browser that bounces anyway shows the dark blue of the
+   last one */
+html {
+  overscroll-behavior-y: none;
+  background: var(--deep);
+  -webkit-text-size-adjust: 100%;
+  scrollbar-color: #7f96a8 var(--mist);
+}
+
+body {
+  font:
+    400 var(--t-body)/1.6 Archivo,
+    system-ui,
+    sans-serif;
+  font-stretch: 100%;
+  background: var(--deep);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--sea);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sea);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.stage :focus-visible,
+.story :focus-visible,
+.contact :focus-visible,
+.site-foot :focus-visible,
+.pill[data-tone='dark'] :focus-visible {
+  outline-color: #fff;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+[id] {
+  scroll-margin-top: 84px;
+}
+
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--gut);
+}
+
+.h2 {
+  font-stretch: 120%;
+  font-weight: 600;
+  font-size: var(--t-h2);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+html.m {
+  scroll-behavior: smooth;
+}
+
+/* both languages live in the markup next to each other, one is hidden */
+html:not([lang='it']) [data-l='it'],
+html[lang='it'] [data-l='en'] {
+  display: none;
+}
+
+/* first stop of the keyboard: straight to the contacts */
+.skip {
+  position: fixed;
+  z-index: 40;
+  top: 12px;
+  left: 12px;
+  padding: 12px 18px;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  font-weight: 600;
+  translate: 0 -200%;
+}
+
+.skip:focus {
+  translate: 0 0;
+}
+
+/* the sections slide over the hero, which stays pinned under them */
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}

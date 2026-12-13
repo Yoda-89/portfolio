@@ -1,0 +1,135 @@
+/* Story: three ages, each with its years, one sentence and a photo. Without motion that is all. */
+.story {
+  background: var(--deep);
+  color: #fff;
+  margin-top: calc(-1 * var(--sheet));
+  border-radius: var(--sheet) var(--sheet) 0 0;
+  box-shadow: 0 -24px 60px -24px rgba(7, 27, 46, 0.6);
+  padding: var(--sec) 0;
+  overflow: clip;
+}
+
+.voyage {
+  position: relative;
+  --n: clamp(6rem, 25vw, 17rem);
+}
+
+.beats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(96px, 22vh, 240px);
+}
+
+.beat {
+  display: grid;
+  gap: var(--s6);
+  align-items: center;
+}
+
+/* the number and its unit read as one measure: "8 years old", "8 anni" */
+.age {
+  display: flex;
+  align-items: baseline;
+  gap: 0.1em;
+  line-height: 0.8;
+}
+
+.num {
+  font-stretch: 125%;
+  font-weight: 700;
+  font-size: var(--n);
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.unit {
+  font-stretch: 120%;
+  font-weight: 600;
+  font-size: max(1.1rem, calc(var(--n) * 0.16));
+  letter-spacing: -0.02em;
+  color: var(--tint);
+  white-space: nowrap;
+}
+
+.say {
+  margin-top: var(--s5);
+  max-width: 19ch;
+  font-stretch: 114%;
+  font-weight: 500;
+  font-size: var(--t-h3);
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+}
+
+.beats figure {
+  aspect-ratio: 4/5;
+  max-width: 460px;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: #0d2a45;
+}
+
+.beats figure img {
+  filter: var(--grade, saturate(0.9) contrast(1.04));
+}
+
+.beats li:last-child .num,
+.beats li:last-child .unit {
+  color: var(--gold);
+}
+
+/* motion: a sea drawn in lines moves behind the section and gets rougher with every age (the script draws it
+   on a canvas). Numerals and photos float on it: they rise, fall and heel with the water (--bob, --heel), and
+   each photo ends in a waterline. --p is each age crossing the screen, 0 to 1. */
+.sea {
+  display: none;
+}
+
+.m .sea {
+  display: block;
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
+  pointer-events: none;
+}
+
+.m .voyage {
+  z-index: 1;
+}
+
+.m .beat {
+  transform-origin: 30% 60%;
+  translate: 0 var(--bob, 0px);
+  rotate: var(--heel, 0deg);
+}
+
+.m .w {
+  opacity: clamp(0.16, calc((var(--p, 1) - 0.2) * 16 - var(--w) * 0.4), 1);
+}
+
+.m .beats figure img {
+  scale: calc(1.18 - var(--p, 1) * 0.18);
+}
+
+/* phone and tablet */
+@media (max-width: 900px) {
+  /* one column is tall: text and photo each heel about their own centre, not swinging from a shared one */
+  .m .beat {
+    rotate: none;
+  }
+  .m .beat > * {
+    rotate: var(--heel, 0deg);
+  }
+}
+
+/* wide */
+@media (min-width: 901px) {
+  .beat {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--s8);
+  }
+}

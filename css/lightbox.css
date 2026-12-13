@@ -1,0 +1,129 @@
+/* Lightbox: the photo in full. A tile becomes the large photo and goes back to its place (view transition,
+   where the browser has it) */
+.view {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(5, 20, 34, 0.965);
+  color: #fff;
+  overflow: hidden;
+}
+
+.view::backdrop {
+  background: none;
+}
+
+.view[open] {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+
+.view :focus-visible {
+  outline-color: #fff;
+}
+
+.view figure {
+  display: contents;
+}
+
+.view img {
+  place-self: center;
+  width: auto;
+  height: auto;
+  max-width: calc(100vw - 2 * var(--gut));
+  max-height: calc(100% - clamp(20px, 3.5vh, 36px));
+  margin-top: clamp(20px, 3.5vh, 36px);
+  min-height: 0;
+  object-fit: contain;
+  border-radius: 10px;
+  filter: var(--grade, saturate(0.9) contrast(1.04));
+}
+
+.view .bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s4) var(--gut) calc(var(--s4) + env(safe-area-inset-bottom));
+}
+
+.view figcaption {
+  font-size: var(--t-small);
+  line-height: 1.35;
+  color: var(--tint);
+}
+
+.view figcaption b {
+  display: block;
+  font-stretch: 112%;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #fff;
+}
+
+.view .ctl {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+}
+
+.view .n {
+  min-width: 3.6em;
+  text-align: center;
+  font-size: var(--t-small);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--foam);
+}
+
+.view button {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: none;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    background-color var(--base) var(--ease),
+    border-color var(--base) var(--ease),
+    scale var(--fast) var(--ease);
+}
+
+.view button:active {
+  scale: 0.94;
+}
+
+@media (hover: hover) {
+  .view button:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.5);
+  }
+}
+
+html:has(.view[open]) {
+  overflow: hidden;
+}
+
+::view-transition-group(shot) {
+  animation-duration: 0.5s;
+  animation-timing-function: cubic-bezier(0.2, 0.9, 0.25, 1);
+}
+
+::view-transition-old(shot),
+::view-transition-new(shot) {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 10px;
+}

@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mattia Saggin Portfolio</title>
+<meta name="description" content="Deckhand, available from 1 January 2027. Four seasons teaching sailing in Jesolo and Sicily: safety RIB, rigging, repairs. STCW Basic Training, PDSD, Italian boat licence."
+  data-content-it="Marinaio di coperta, disponibile dal 1° gennaio 2027. Quattro stagioni a insegnare vela a Jesolo e in Sicilia: gommone dell'assistenza, armo, riparazioni. STCW Basic Training, PDSD, patente nautica.">
+<meta name="theme-color" content="#0a5a8f">
+<!-- Link preview (WhatsApp, email, LinkedIn). og:url and og:image need the full address, because WhatsApp
+     ignores a relative image path: update both if the site moves. -->
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://yoda-89.github.io/portfolio/">
+<meta property="og:title" content="Mattia Saggin, deckhand. Available from 1 January 2027">
+<meta property="og:description" content="Four seasons teaching sailing in Jesolo and Sicily: safety RIB, rigging, repairs. STCW Basic Training, PDSD, Italian boat licence.">
+<meta property="og:image" content="https://yoda-89.github.io/portfolio/media/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Hobie catamaran with a full crew sailing off Sampieri, Sicily, seen from above, with the name Mattia Saggin">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="media/icon-180.png">
+<!-- Language: the plain address always opens in English, ?lang=it in Italian; no choice is remembered. Runs before first paint.
+     Motion (html.m) is on unless the visitor's system asks for reduced motion (?motion=off shows that version). -->
+<script>
+(() => {
+  const html = document.documentElement, query = new URLSearchParams(location.search);
+  if (query.get('lang') === 'it') html.lang = 'it';
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches && query.get('motion') !== 'off') html.classList.add('m');
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/hero/sea-phone.webp" media="(max-width:600px)" fetchpriority="high">
+<link rel="preload" as="image" href="media/hero/sea.webp" media="(min-width:601px)" fetchpriority="high">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/navigation.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/story.css">
+<link rel="stylesheet" href="css/certificates.css">
+<link rel="stylesheet" href="css/gallery.css">
+<link rel="stylesheet" href="css/lightbox.css">
+<link rel="stylesheet" href="css/contact.css">
+<script src="js/language.js" defer></script>
+<script src="js/navigation.js" defer></script>
+<script src="js/motion.js" defer></script>
+<script src="js/gallery.js" defer></script>
+<script src="js/lightbox.js" defer></script>
+</head>
+<body>
+
+<a class="skip" href="#contact"><span data-l="en">Skip to contact</span><span data-l="it">Vai ai contatti</span></a>
+
+<!-- Navigation: the sections and the language -->
+<nav class="nav" aria-label="Main">
+  <div class="pill links" data-tone="dark">
+    <a href="#story"><span data-l="en">Story</span><span data-l="it">Storia</span></a>
+    <a href="#papers"><span data-l="en">Certificates</span><span data-l="it">Brevetti</span></a>
+    <a href="#photos"><span data-l="en">Photos</span><span data-l="it">Foto</span></a>
+    <a href="#contact"><span data-l="en">Contact</span><span data-l="it">Contatti</span></a>
+  </div>
+  <div class="pill c-act" data-tone="dark">
+    <a href="?lang=en" data-set-lang="en" hreflang="en" lang="en" aria-label="English" aria-current="true">EN</a>
+    <a href="?lang=it" data-set-lang="it" hreflang="it" lang="it" aria-label="Italiano">IT</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="stage" data-tone="dark">
+  <div class="scene"><picture>
+    <source media="(max-width:600px)" srcset="media/hero/sea-phone.webp" width="1064" height="1152">
+    <img src="media/hero/sea.webp" width="2048" height="1152" fetchpriority="high"
+      alt="A Hobie catamaran under sail with a full crew in lifejackets, on clear blue water off Sampieri, seen from above"
+      data-alt-it="Un catamarano Hobie a vela con l'equipaggio al completo in giubbotto salvagente, sul mare limpido davanti a Sampieri, visto dall'alto"></picture></div>
+  <p class="word" aria-hidden="true">SAGGIN</p>
+  <!-- the same photo again, cut to the boat alone, so the name sits behind the sail -->
+  <div class="scene" aria-hidden="true"><picture>
+    <source media="(max-width:600px)" srcset="media/hero/boat-phone.webp" width="1064" height="1152">
+    <img src="media/hero/boat.webp" width="2048" height="1152" alt=""></picture></div>
+  <h1 class="mast">Mattia<span class="vh"> Saggin</span></h1>
+  <div class="brief">
+    <div>
+      <p class="job"><span data-l="en">Deckhand</span><span data-l="it">Marinaio di coperta</span></p>
+      <p class="when"><span data-l="en">Available from 1 January 2027</span><span data-l="it">Disponibile dal 1° gennaio 2027</span></p>
+    </div>
+    <div class="pill acts" data-tone="dark">
+      <a href="https://wa.me/393920883272" rel="noopener" data-rest>
+        <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.6a7.4 7.4 0 0 0-6.3 11.3l-1 3.5 3.6-1A7.4 7.4 0 1 0 10 2.6z"/><path d="M7.7 6.9c-.5 1.1.2 2.6 1.5 3.9s2.8 2 3.9 1.5"/></svg>
+        WhatsApp
+      </a>
+      <a href="mailto:mattiasaggin@gmail.com">
+        <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.75" y="4.75" width="14.5" height="10.5" rx="2.2"/><path d="M3.6 6.4 10 11l6.4-4.6"/></svg>
+        Email
+      </a>
+      <a href="tel:+393920883272">
+        <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.3 3.3 7.9 6.6 6.5 7.9c.8 1.900 2.400 3.500 4.300 4.300l1.300-1.400 3.300 1.600c.2 1.900-1 3.400-2.900 3.400-5.100 0-9.400-4.300-9.400-9.400 0-1.900 1.400-3.200 3.200-3.100z"/></svg>
+        <span data-l="en">Phone</span><span data-l="it">Telefono</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- Story: three ages, one sentence each -->
+<section class="story" id="story" data-tone="dark">
+  <canvas class="sea" aria-hidden="true"></canvas>
+  <div class="wrap voyage">
+    <h2 class="vh"><span data-l="en">Story</span><span data-l="it">Storia</span></h2>
+    <ol class="beats">
+      <li><div class="beat">
+        <div>
+          <p class="age"><span class="num">8</span><span class="unit"><span data-l="en">years old</span><span data-l="it">anni</span></span></p>
+          <p class="say" data-l="en">First sailing course. In Jesolo I learned where the wind comes from.</p>
+          <p class="say" data-l="it">Primo corso di vela. A Jesolo ho imparato da che parte arriva il vento.</p>
+        </div>
+        <figure><img src="media/story/age-8.webp" width="960" height="720" loading="lazy" decoding="async"
+          style="object-position:0 50%;transform-origin:0 60%;--grade:contrast(1.1) saturate(1.08)"
+          alt="Mattia at 8, standing in a small white sailing dinghy during his first course in Jesolo"
+          data-alt-it="Mattia a 8 anni, in piedi su una piccola deriva bianca durante il primo corso a Jesolo"></figure>
+      </div></li>
+      <li><div class="beat">
+        <div>
+          <p class="age"><span class="num">19</span><span class="unit"><span data-l="en">years old</span><span data-l="it">anni</span></span></p>
+          <p class="say" data-l="en">Sailing instructor. I took adults and children out sailing.</p>
+          <p class="say" data-l="it">Istruttore di vela. Ho portato in mare adulti e bambini.</p>
+        </div>
+        <figure><img src="media/story/age-19.webp" width="1200" height="1600" loading="lazy" decoding="async"
+          style="object-position:50% 42%"
+          alt="Mattia as an instructor, waist-deep in the sea in a lifejacket, one hand on the stern of a catamaran"
+          data-alt-it="Mattia da istruttore, in acqua fino alla vita con il giubbotto, una mano sulla poppa di un catamarano"></figure>
+      </div></li>
+      <li><div class="beat">
+        <div>
+          <p class="age"><span class="num">22</span><span class="unit"><span data-l="en">years old</span><span data-l="it">anni</span></span></p>
+          <p class="say" data-l="en">Ready to embark for new destinations.</p>
+          <p class="say" data-l="it">Pronto a imbarcarmi verso nuove mete.</p>
+        </div>
+        <figure><img src="media/story/age-22.webp" width="1200" height="1600" loading="lazy" decoding="async"
+          style="object-position:50% 16%"
+          alt="Mattia today, smiling on a boat, one hand on the bimini frame"
+          data-alt-it="Mattia oggi, sorride a bordo con una mano sul telaio del bimini"></figure>
+      </div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Certificates and licences -->
+<section class="papers" id="papers" data-tone="light">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="h2"><span data-l="en">Certificates and licences</span><span data-l="it">Brevetti e certificati</span></h2>
+    </div>
+    <ol class="certs">
+      <li>
+        <svg class="tick" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13"/><path pathLength="1" d="M7.6 15.6l5 5L22.4 10.2"/></svg>
+        <div>
+          <h3>STCW Basic Training</h3>
+          <p data-l="en">Personal Survival Techniques, Fire Prevention and Fire Fighting, Elementary First Aid, Personal Safety and Social Responsibilities (STCW A‑VI/1).</p>
+          <p data-l="it">Sopravvivenza e salvataggio, antincendio di base, primo soccorso sanitario elementare, sicurezza personale e responsabilità sociali (STCW A‑VI/1).</p>
+        </div>
+        <span class="vh"><span data-l="en">Held</span><span data-l="it">Fatto</span></span>
+      </li>
+      <li>
+        <svg class="tick" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13"/><path pathLength="1" d="M7.6 15.6l5 5L22.4 10.2"/></svg>
+        <div>
+          <h3>Designated Security Duties (PDSD)</h3>
+          <p data-l="en">Certificate of Proficiency for Seafarers with Designated Security Duties (STCW A‑VI/6).</p>
+          <p data-l="it">Addestramento per marittimi designati a svolgere compiti di security (STCW A‑VI/6).</p>
+        </div>
+        <span class="vh"><span data-l="en">Held</span><span data-l="it">Fatto</span></span>
+      </li>
+      <li>
+        <svg class="tick" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13"/><path pathLength="1" d="M7.6 15.6l5 5L22.4 10.2"/></svg>
+        <div>
+          <h3><span data-l="en">Seaman's book</span><span data-l="it">Libretto di navigazione</span></h3>
+          <p data-l="en">Libretto di navigazione. Enrolled in the Italian seafarers' register (Gente di Mare).</p>
+          <p data-l="it">Iscritto nelle matricole della gente di mare.</p>
+        </div>
+        <span class="vh"><span data-l="en">Held</span><span data-l="it">Fatto</span></span>
+      </li>
+      <li>
+        <svg class="tick" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13"/><path pathLength="1" d="M7.6 15.6l5 5L22.4 10.2"/></svg>
+        <div>
+          <h3><span data-l="en">Seafarer's medical</span><span data-l="it">Visita biennale</span></h3>
+          <p data-l="en">The Italian equivalent of the ENG1 (visita biennale). Valid for two years.</p>
+          <p data-l="it">La visita medica della gente di mare, equivalente italiano dell'ENG1. Vale due anni.</p>
+        </div>
+        <span class="vh"><span data-l="en">Held</span><span data-l="it">Fatto</span></span>
+      </li>
+      <li>
+        <svg class="tick" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13"/><path pathLength="1" d="M7.6 15.6l5 5L22.4 10.2"/></svg>
+        <div>
+          <h3><span data-l="en">Italian boat licence</span><span data-l="it">Patente nautica</span></h3>
+          <p data-l="en">Category A: command of pleasure craft up to 24 metres, sail and motor, no limit on distance from the coast.</p>
+          <p data-l="it">Categoria A: comando di unità da diporto fino a 24 metri, a vela e a motore, senza limiti dalla costa.</p>
+        </div>
+        <span class="vh"><span data-l="en">Held</span><span data-l="it">Fatto</span></span>
+      </li>
+      <li>
+        <svg class="tick" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13"/><path pathLength="1" d="M7.6 15.6l5 5L22.4 10.2"/></svg>
+        <div>
+          <h3><span data-l="en">Sailing instructor</span><span data-l="it">Istruttore di vela</span></h3>
+          <p data-l="en">UISP level 1 instructor: dinghies and beach catamarans.</p>
+          <p data-l="it">Istruttore UISP di primo livello, vela leggera: derive e catamarani.</p>
+        </div>
+        <span class="vh"><span data-l="en">Held</span><span data-l="it">Fatto</span></span>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- Gallery: the photos as islands on a nautical chart. --r is the shape of each photo, width / height.
+     Where each one lies on the chart is in css/gallery.css, in the same order -->
+<section class="shots" id="photos" data-tone="light">
+  <h2 class="vh"><span data-l="en">Photos</span><span data-l="it">Foto</span></h2>
+  <div class="map">
+    <canvas aria-hidden="true"></canvas>
+    <svg class="neat" aria-hidden="true"></svg>
+    <ul class="roll">
+      <li style="--r:0.6875"><figure>
+        <a href="media/gallery/hobie.webp">
+          <img src="media/gallery/hobie.webp"
+            srcset="media/gallery/hobie-small.webp 640w,media/gallery/hobie.webp 1375w" sizes="(max-width:600px) 72vw,34vw"
+            width="1375" height="2000" loading="lazy" decoding="async" draggable="false" style="--grade:saturate(.78) contrast(1.02);"
+            alt="Mattia sitting on the side of a Hobie Cat in flat water, tiller in hand, in a sun hat and buoyancy aid"
+            data-alt-it="Mattia seduto sul bordo di un Hobie Cat con il mare piatto, barra in mano, cappello e giubbotto"></a>
+        <figcaption><b>Hobie Cat</b></figcaption>
+      </figure></li>
+      <li style="--r:0.6961"><figure>
+        <a href="media/gallery/29er.webp">
+          <img src="media/gallery/29er.webp"
+            width="575" height="826" loading="lazy" decoding="async" draggable="false"
+            alt="Mattia in a helmet, knee-deep in the waves, holding a 29er skiff with its sails up"
+            data-alt-it="Mattia con il casco, nelle onde fino al ginocchio, tiene un 29er con le vele issate"></a>
+        <figcaption><b>29er</b></figcaption>
+      </figure></li>
+      <li style="--r:0.6667"><figure>
+        <a href="media/gallery/in-the-water.webp">
+          <img src="media/gallery/in-the-water.webp"
+            srcset="media/gallery/in-the-water-small.webp 640w,media/gallery/in-the-water.webp 928w" sizes="(max-width:600px) 72vw,34vw"
+            width="928" height="1392" loading="lazy" decoding="async" draggable="false"
+            alt="Mattia waist-deep in clear water with one gloved hand on the bow of a boat, looking out to sea"
+            data-alt-it="Mattia nell'acqua limpida fino alla vita, una mano guantata sulla barca, lo sguardo verso il largo"></a>
+        <figcaption><b><span data-l="en">In the Water</span><span data-l="it">In Acqua</span></b></figcaption>
+      </figure></li>
+      <li style="--r:0.7500"><figure>
+        <a href="media/gallery/rib.webp">
+          <img src="media/gallery/rib.webp"
+            srcset="media/gallery/rib-small.webp 640w,media/gallery/rib.webp 960w" sizes="(max-width:600px) 72vw,34vw"
+            width="960" height="1280" loading="lazy" decoding="async" draggable="false" style="--grade:saturate(.92) contrast(1.03);"
+            alt="Mattia at the wheel of a RIB, the wake behind him and the sun low over the sea"
+            data-alt-it="Mattia al timone di un gommone, la scia alle spalle e il sole basso sul mare"></a>
+        <figcaption><b><span data-l="en">RIB</span><span data-l="it">Gommone</span></b></figcaption>
+      </figure></li>
+      <li style="--r:0.7499"><figure>
+        <a href="media/gallery/trapeze.webp">
+          <img src="media/gallery/trapeze.webp"
+            srcset="media/gallery/trapeze-small.webp 640w,media/gallery/trapeze.webp 1400w" sizes="(max-width:600px) 72vw,34vw"
+            width="1400" height="1867" loading="lazy" decoding="async" draggable="false"
+            alt="A catamaran sailing fast offshore with Mattia out on the trapeze, flat above the water"
+            data-alt-it="Un catamarano lanciato al largo con Mattia fuori al trapezio, disteso a filo d'acqua"></a>
+        <figcaption><b><span data-l="en">On the Trapeze</span><span data-l="it">Al Trapezio</span></b></figcaption>
+      </figure></li>
+      <li style="--r:0.6348"><figure>
+        <a href="media/gallery/rs-quest.webp">
+          <img src="media/gallery/rs-quest.webp"
+            srcset="media/gallery/rs-quest-small.webp 640w,media/gallery/rs-quest.webp 683w" sizes="(max-width:600px) 72vw,34vw"
+            width="683" height="1076" loading="lazy" decoding="async" draggable="false"
+            alt="Mattia smiling at the helm of an RS Quest, tiller extension in hand"
+            data-alt-it="Mattia sorride al timone di un RS Quest, lo stick in mano"></a>
+        <figcaption><b>RS Quest</b></figcaption>
+      </figure></li>
+      <li style="--r:0.7499"><figure>
+        <a href="media/gallery/bow.webp">
+          <img src="media/gallery/bow.webp"
+            srcset="media/gallery/bow-small.webp 640w,media/gallery/bow.webp 1400w" sizes="(max-width:600px) 72vw,34vw"
+            width="1400" height="1867" loading="lazy" decoding="async" draggable="false"
+            alt="Mattia and a crew mate at the bow of a Hobie Cat in the surf, both holding its lines"
+            data-alt-it="Mattia e un compagno d'equipaggio a prua di un Hobie Cat tra le onde, le cime in mano"></a>
+        <figcaption><b>Hobie Cat</b></figcaption>
+      </figure></li>
+      <li style="--r:0.7500"><figure>
+        <a href="media/gallery/trampoline.webp">
+          <img src="media/gallery/trampoline.webp"
+            srcset="media/gallery/trampoline-small.webp 640w,media/gallery/trampoline.webp 1200w" sizes="(max-width:600px) 72vw,34vw"
+            width="1200" height="1600" loading="lazy" decoding="async" draggable="false"
+            alt="Mattia lying on the trampoline of a catamaran off the coast, chin on his gloves, under an orange sail"
+            data-alt-it="Mattia disteso sul telo di un catamarano al largo, il mento sui guanti, sotto una vela arancione"></a>
+        <figcaption><b><span data-l="en">Catamaran</span><span data-l="it">Catamarano</span></b></figcaption>
+      </figure></li>
+    </ul>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact" data-tone="dark">
+  <div class="wrap">
+    <h2 class="h2"><span data-l="en">Available from 1 January 2027.</span><span data-l="it">Disponibile dal 1° gennaio 2027.</span></h2>
+    <div class="pill acts" data-tone="dark">
+      <a href="https://wa.me/393920883272" rel="noopener" data-rest>
+        <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.6a7.4 7.4 0 0 0-6.3 11.3l-1 3.5 3.6-1A7.4 7.4 0 1 0 10 2.6z"/><path d="M7.7 6.9c-.5 1.1.2 2.6 1.5 3.9s2.8 2 3.9 1.5"/></svg>
+        WhatsApp
+      </a>
+      <a href="mailto:mattiasaggin@gmail.com">
+        <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.75" y="4.75" width="14.5" height="10.5" rx="2.2"/><path d="M3.6 6.4 10 11l6.4-4.6"/></svg>
+        <span class="long">mattiasaggin@gmail.com</span><span class="short">Email</span>
+      </a>
+      <a href="tel:+393920883272">
+        <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M6.3 3.3 7.9 6.6 6.5 7.9c.8 1.900 2.400 3.500 4.300 4.300l1.300-1.400 3.300 1.600c.2 1.900-1 3.400-2.900 3.400-5.100 0-9.400-4.300-9.400-9.400 0-1.900 1.400-3.200 3.200-3.100z"/></svg>
+        <span class="long">+39 392 088 3272</span><span class="short"><span data-l="en">Phone</span><span data-l="it">Telefono</span></span>
+      </a>
+    </div>
+    <dl class="glance">
+      <div>
+        <dt>Yacht</dt>
+        <dd><span data-l="en">Sail or motor</span><span data-l="it">Vela o motore</span></dd>
+      </div>
+      <div>
+        <dt><span data-l="en">Area</span><span data-l="it">Zona</span></dt>
+        <dd><span data-l="en">Anywhere. I will apply for a visa if needed</span><span data-l="it">Ovunque. Se serve un visto, lo richiedo</span></dd>
+      </div>
+      <div>
+        <dt><span data-l="en">Languages</span><span data-l="it">Lingue</span></dt>
+        <dd><span data-l="en">Italian (native), English (B2)</span><span data-l="it">Italiano (madrelingua), inglese (B2)</span></dd>
+      </div>
+      <div>
+        <dt><span data-l="en">Passport</span><span data-l="it">Passaporto</span></dt>
+        <dd><span data-l="en">Italian, valid until 2033</span><span data-l="it">Italiano, valido fino al 2033</span></dd>
+      </div>
+      <div>
+        <dt><span data-l="en">Home</span><span data-l="it">Residenza</span></dt>
+        <dd><span data-l="en">Sandrigo, near Vicenza, northern Italy</span><span data-l="it">Sandrigo, vicino a Vicenza</span></dd>
+      </div>
+      <div>
+        <dt><span data-l="en">Smoking</span><span data-l="it">Fumo</span></dt>
+        <dd><span data-l="en">Non-smoker</span><span data-l="it">Non fumatore</span></dd>
+      </div>
+      <div>
+        <dt><span data-l="en">Tattoos</span><span data-l="it">Tatuaggi</span></dt>
+        <dd><span data-l="en">None</span><span data-l="it">Nessuno</span></dd>
+      </div>
+      <div>
+        <dt><span data-l="en">Driving licence</span><span data-l="it">Patente di guida</span></dt>
+        <dd><span data-l="en">Category B</span><span data-l="it">Categoria B</span></dd>
+      </div>
+      <div>
+        <dt><span data-l="en">Degree</span><span data-l="it">Laurea</span></dt>
+        <dd>Management and Data Science, H‑Farm College</dd>
+      </div>
+      <div>
+        <dt><span data-l="en">Sports</span><span data-l="it">Sport</span></dt>
+        <dd><span data-l="en">Sailing, skiing, padel, tennis</span><span data-l="it">Vela, sci, padel, tennis</span></dd>
+      </div>
+    </dl>
+  </div>
+  <div class="evening" aria-hidden="true">
+    <div class="shot"><picture>
+      <source media="(max-width:600px)" srcset="media/hero/sea-phone.webp" width="1064" height="1152">
+      <img src="media/hero/sea.webp" width="2048" height="1152" loading="lazy" decoding="async" alt=""></picture></div>
+    <p class="name">SAGGIN</p>
+    <div class="shot"><picture>
+      <source media="(max-width:600px)" srcset="media/hero/boat-phone.webp" width="1064" height="1152">
+      <img src="media/hero/boat.webp" width="2048" height="1152" loading="lazy" decoding="async" alt=""></picture></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-foot" data-tone="dark">
+  <div class="wrap foot">
+    <small>© 2026 Mattia Saggin</small>
+    <div class="pill up" data-tone="dark">
+      <a href="#top"><span data-l="en">Back to top</span><span data-l="it">Torna su</span><svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16.5v-13M4.5 9 10 3.5 15.5 9"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<!-- Lightbox: filled by js/lightbox.js with the photo that was opened -->
+<dialog class="view" aria-label="Photo" data-label-it="Foto">
+  <figure>
+    <img alt="">
+    <div class="bar">
+      <figcaption></figcaption>
+      <div class="ctl">
+        <button type="button" data-go="-1" aria-label="Previous photo" data-label-it="Foto precedente">
+          <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M16.5 10h-13M9 4.5 3.5 10 9 15.5"/></svg>
+        </button>
+        <span class="n" aria-live="polite"></span>
+        <button type="button" data-go="1" aria-label="Next photo" data-label-it="Foto successiva">
+          <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.5 10h13M11 4.5l5.5 5.5-5.5 5.5"/></svg>
+        </button>
+        <button type="button" aria-label="Close" data-label-it="Chiudi">
+          <svg class="ic" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5 5 15"/></svg>
+        </button>
+      </div>
+    </div>
+  </figure>
+</dialog>
+
+</body>
+</html>

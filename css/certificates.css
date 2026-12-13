@@ -1,0 +1,189 @@
+/* Certificates: one per row, each with its tick. */
+
+/* where the two light sheets meet: a sailmaker's zig-zag seam */
+.papers {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='9'%3E%3Cpath d='M0 7.5 4.5 1.5 9 7.5 13.5 1.5 18 7.5' fill='none' stroke='%23a9bbc8' stroke-width='1.1' stroke-linejoin='round'/%3E%3C/svg%3E")
+    0 -1px repeat-x var(--paper);
+  padding: var(--sec) 0 calc(var(--sec) + var(--sheet));
+}
+
+.certs {
+  margin-top: var(--s7);
+}
+
+.certs li {
+  --back: cubic-bezier(0.6, 0, 0.3, 1);
+  position: relative;
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  column-gap: var(--s4);
+  align-items: start;
+  padding: var(--s5) 0;
+}
+
+.certs li::before,
+.certs li:last-child::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--rule);
+  transform-origin: 0 50%;
+}
+
+.certs li:last-child::after {
+  top: auto;
+  bottom: 0;
+}
+
+.certs h3 {
+  font-stretch: 116%;
+  font-size: clamp(1.15rem, 1.9vw, 1.5rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.certs p {
+  margin-top: var(--s1);
+  max-width: 54ch;
+  color: var(--muted);
+}
+
+.tick {
+  width: 30px;
+  height: 30px;
+  margin-top: -2px;
+  fill: none;
+  stroke: var(--ink);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* gold is too pale to read on the light sheet, so the tick sits on a navy disc */
+.tick circle {
+  fill: var(--ink);
+  stroke-width: 1.5;
+  stroke-dasharray: 82 90;
+  transform-origin: 50% 50%;
+  rotate: -90deg;
+}
+
+.tick path {
+  stroke: var(--gold);
+  stroke-width: 2.6;
+  stroke-dasharray: 1;
+}
+
+/* motion: each row is entered like a line in a logbook as it comes up the screen. The rule is drawn and dries
+   from ink to grey, the title rises from behind its own baseline, the disc is traced and filled, and the gold
+   tick is signed last. Scrolling back up takes it out again in the opposite order and in half the time: tick,
+   disc, text, rule. The script puts .wait on the rows and takes it off (.out is the way back); --d spaces out
+   rows that move together. */
+.m .certs li:not(.wait) {
+  &::before,
+  &::after {
+    transition:
+      scale 1.1s var(--ease) var(--d, 0s),
+      background-color 1s ease calc(var(--d, 0s) + 0.45s);
+  }
+  & h3 {
+    clip-path: inset(-15% -5%);
+    transition:
+      translate 0.9s var(--ease) calc(var(--d, 0s) + 0.12s),
+      clip-path 0.9s var(--ease) calc(var(--d, 0s) + 0.12s);
+  }
+  & p {
+    transition:
+      translate 0.9s var(--ease) calc(var(--d, 0s) + 0.24s),
+      opacity 0.7s ease calc(var(--d, 0s) + 0.24s);
+  }
+  & .tick circle {
+    transition:
+      stroke-dashoffset 0.7s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--d, 0s) + 0.15s),
+      fill-opacity 0.4s ease calc(var(--d, 0s) + 0.65s);
+  }
+  & .tick path {
+    transition:
+      stroke-dashoffset 0.5s cubic-bezier(0.5, 0, 0.15, 1) calc(var(--d, 0s) + 0.85s),
+      opacity 0s calc(var(--d, 0s) + 0.85s);
+  }
+}
+
+.m .certs li.out {
+  &::before,
+  &::after {
+    transition:
+      scale 0.5s var(--back) calc(var(--d, 0s) + 0.22s),
+      background-color 0.2s ease var(--d, 0s);
+  }
+  & h3 {
+    transition:
+      translate 0.42s var(--back) calc(var(--d, 0s) + 0.12s),
+      clip-path 0.42s var(--back) calc(var(--d, 0s) + 0.12s);
+  }
+  & p {
+    transition:
+      translate 0.34s var(--back) calc(var(--d, 0s) + 0.04s),
+      opacity 0.3s ease calc(var(--d, 0s) + 0.04s);
+  }
+  & .tick circle {
+    transition:
+      fill-opacity 0.2s ease calc(var(--d, 0s) + 0.16s),
+      stroke-dashoffset 0.36s var(--back) calc(var(--d, 0s) + 0.24s);
+  }
+  & .tick path {
+    transition:
+      stroke-dashoffset 0.22s var(--back) var(--d, 0s),
+      opacity 0s calc(var(--d, 0s) + 0.22s);
+  }
+}
+
+@media screen {
+  .certs li.wait {
+    &::before,
+    &::after {
+      scale: 0 1;
+      background-color: var(--ink);
+    }
+    & h3 {
+      translate: 0 120%;
+      clip-path: inset(-15% -5% 105%);
+    }
+    & p {
+      translate: 0 14px;
+      opacity: 0;
+    }
+    & .tick circle {
+      stroke-dashoffset: 84;
+      fill-opacity: 0;
+    }
+    & .tick path {
+      stroke-dashoffset: 1;
+      opacity: 0;
+    }
+  }
+}
+
+/* wide */
+@media (min-width: 901px) {
+  .papers > .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: var(--s8);
+    align-items: start;
+  }
+  /* the title keeps its place on screen while the list goes by, as far as the middle of the list: there its
+     box ends (half the list, plus one of the title's two lines) */
+  .papers .head {
+    height: calc(50% + var(--t-h2));
+  }
+  .papers .h2 {
+    position: sticky;
+    top: 112px;
+  }
+  .certs {
+    margin-top: 0;
+  }
+}

@@ -1,0 +1,204 @@
+/* Hero: the sea, pinned under the whole page, with the name between the water and the boat. */
+.stage {
+  --H: clamp(600px, 100vh, 1080px);
+  --SH: var(--H);
+  --W: max(100vw, calc(var(--SH) * 1.7778));
+  position: sticky;
+  top: 0;
+  z-index: 0;
+  height: var(--H);
+  overflow: hidden;
+  background: var(--water);
+  color: #fff;
+}
+
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(5, 24, 42, 0.74));
+  pointer-events: none;
+}
+
+.scene {
+  position: absolute;
+  top: 50%;
+  left: clamp(calc(100vw - var(--W)), calc(50vw - 0.37 * var(--W)), 0px);
+  width: var(--W);
+  aspect-ratio: 16/9;
+  translate: 0 -50%;
+}
+
+.scene img {
+  position: absolute;
+  inset: 0;
+}
+
+.stage > .scene:first-child::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(5, 24, 42, 0.5), rgba(5, 24, 42, 0) 50%);
+}
+
+.word {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 44%;
+  translate: 0 -50%;
+  text-align: center;
+  font-stretch: 125%;
+  font-weight: 700;
+  font-size: 19.4vw;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: var(--deep);
+  mix-blend-mode: multiply;
+  opacity: 0.9;
+  white-space: nowrap;
+}
+
+.mast,
+.job {
+  font-stretch: 120%;
+  font-weight: 600;
+  font-size: clamp(1.3rem, 2.2vw, 2.3rem);
+  letter-spacing: -0.025em;
+  line-height: 1;
+  text-shadow: 0 1px 14px rgba(5, 24, 42, 0.35);
+}
+
+.mast {
+  position: absolute;
+  z-index: 2;
+  left: 4.6vw;
+  right: 4.6vw;
+  top: calc(44% - 11.4vw);
+}
+
+.job {
+  margin-bottom: var(--s3);
+}
+
+.brief {
+  position: absolute;
+  z-index: 2;
+  left: var(--gut);
+  right: var(--gut);
+  bottom: calc(var(--sheet) + clamp(18px, 2.4vw, 32px));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: var(--s4) var(--s7);
+}
+
+.brief .when {
+  font-stretch: 118%;
+  font-weight: 600;
+  font-size: clamp(1.15rem, 1.8vw, 1.6rem);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: var(--gold);
+  text-shadow: 0 1px 14px rgba(5, 24, 42, 0.35);
+}
+
+@supports (height: 100svh) {
+  .stage {
+    --H: clamp(600px, 100svh, 1080px);
+  }
+}
+
+/* motion: the hero is two screens long. Over the first the photo stays pinned while the name goes under and
+   the boat comes nearer; over the second the first sheet rises and the sea darkens. --p runs 0 to 1 across
+   both, --dip is how far the name has sunk. A screen lower than the hero scrolls to its foot before it pins.
+   */
+.m .stage {
+  --H: max(600px, 100vh);
+  --dip: calc(var(--p, 0) * 11.2vw);
+  top: min(0px, calc(100vh - var(--H)));
+  margin-bottom: var(--H);
+}
+
+@supports (height: 100svh) {
+  .m .stage {
+    --H: max(600px, 100svh);
+  }
+}
+
+.m .stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--deep);
+  opacity: calc(var(--p, 0) - 0.5);
+  pointer-events: none;
+}
+
+.m .scene {
+  transform-origin: 37% 50%;
+  scale: calc(1 + var(--p, 0) * 0.2);
+}
+
+.m .mast {
+  translate: 0 var(--dip);
+}
+
+.m .word {
+  translate: 0 calc(-50% + var(--dip));
+  opacity: calc(0.9 - var(--p, 0) * 0.65);
+}
+
+/* phone and tablet */
+@media (max-width: 900px) {
+  .brief {
+    grid-template-columns: 1fr;
+    gap: var(--s4);
+  }
+}
+
+@media (max-width: 600px) {
+  /* phone: the photo is only 1 152 px tall, so it covers the upper part of the screen at its real size and
+     the sea continues below it as colour. The crop is centred on the boat. */
+  .stage {
+    --SH: calc(var(--H) * 0.56);
+    --W: max(100vw, calc(var(--SH) * 0.9236));
+    background: linear-gradient(#1a86ad 40%, #0d527f 60%, var(--deep) 92%);
+  }
+  .stage::after {
+    display: none;
+  }
+  .scene {
+    top: 0;
+    left: calc(50vw - var(--W) / 2);
+    aspect-ratio: 1064/1152;
+    translate: none;
+    -webkit-mask-image: linear-gradient(#000 74%, transparent);
+    mask-image: linear-gradient(#000 74%, transparent);
+  }
+  .word {
+    font-stretch: 62%;
+    font-weight: 800;
+    font-size: 37vw;
+    letter-spacing: -0.02em;
+    top: 23%;
+  }
+  .m .stage {
+    --dip: calc(var(--p, 0) * 21.3vw);
+  }
+  .m .scene {
+    transform-origin: 50% 44%;
+  }
+  .mast {
+    top: calc(23% - 22vw);
+    left: var(--gut);
+    right: var(--gut);
+  }
+}
+
+@media (max-width: 600px) and (max-height: 700px) {
+  .stage {
+    --SH: calc(var(--H) * 0.46);
+  }
+}

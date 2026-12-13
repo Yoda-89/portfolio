@@ -1,0 +1,320 @@
+/* Navigation: two pills of liquid glass, the sections and the language. Top on desktop; on a phone the middle
+   one moves to the bottom after the hero. The hero's three ways to get in touch and the footer's way back to
+   the top are pills of the same glass. The glass has no colour of its own: it shows the page behind it,
+   softened and a little richer, bent at the rim like a lens. A thin veil, dark or light, keeps the labels
+   legible: data-tone, which the script sets from the section under each pill. Chromium bends the backdrop for
+   real (an SVG displacement map used as backdrop-filter, built in the script); other browsers get the same
+   glass without the bend. */
+.nav {
+  position: fixed;
+  z-index: 20;
+  top: 14px;
+  left: var(--gut);
+  right: var(--gut);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  font-size: 0.84rem;
+  font-weight: 500;
+  pointer-events: none;
+}
+
+.pill {
+  --p-bg: #fff;
+  --p-fg: var(--ink);
+  --p-off: var(--muted);
+  --g-veil: rgba(255, 255, 255, 0.5);
+  --g-glow: rgba(255, 255, 255, 0.5);
+  --g-sheen: rgba(255, 255, 255, 0.55);
+  --g-hi: #fff;
+  --g-lo: rgba(11, 33, 54, 0.14);
+  --g-in: rgba(255, 255, 255, 0.6);
+  --g-shade: rgba(11, 33, 54, 0.1);
+  --g-ink: transparent;
+  --l-fill: rgba(11, 33, 54, 0.08);
+  position: relative;
+  z-index: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 99px;
+  pointer-events: auto;
+  justify-self: start;
+  color: var(--p-fg);
+  transition:
+    color var(--slow) var(--ease),
+    opacity var(--base) var(--ease),
+    translate var(--slow) var(--ease),
+    visibility 0s;
+}
+
+.pill[data-tone='dark'] {
+  --p-bg: #0d2a45;
+  --p-fg: #fff;
+  --p-off: #c9d9e5;
+  --g-veil: rgba(8, 32, 54, 0.2);
+  --g-glow: rgba(255, 255, 255, 0.16);
+  --g-sheen: rgba(255, 255, 255, 0.16);
+  --g-hi: rgba(255, 255, 255, 0.8);
+  --g-lo: rgba(255, 255, 255, 0.1);
+  --g-in: rgba(255, 255, 255, 0.34);
+  --g-shade: rgba(4, 18, 32, 0.34);
+  --g-ink: rgba(4, 18, 32, 0.5);
+  --l-fill: rgba(255, 255, 255, 0.16);
+}
+
+/* the body of the glass. A layer of its own rather than the pill's background, so the lens inside the pill
+   still sees the page */
+.pill::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(var(--g-sheen), transparent 46%), var(--g-veil);
+  -webkit-backdrop-filter: blur(10px) saturate(1.8);
+  backdrop-filter: var(--glass, blur(10px) saturate(1.8));
+  /* light inside the upper edge, shade inside the lower one, then the shadow the glass casts on the page */
+  box-shadow:
+    inset 0 1.5px 1.5px -0.5px var(--g-in),
+    inset 0 0 9px var(--g-glow),
+    inset 0 -8px 12px -8px var(--g-shade),
+    0 1px 2px rgba(7, 27, 46, 0.14),
+    0 14px 30px -12px rgba(7, 27, 46, 0.5);
+  transition:
+    background-color var(--slow) var(--ease),
+    box-shadow var(--slow) var(--ease);
+}
+
+/* the rim: light caught on the upper left and the lower right edge */
+.pill::after,
+.lens::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  background: linear-gradient(140deg, var(--g-hi), var(--g-lo) 38%, var(--g-lo) 62%, var(--g-hi));
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.pill a {
+  position: relative;
+  z-index: 1;
+  padding: 10px 14px;
+  border-radius: 99px;
+  text-decoration: none;
+  white-space: nowrap;
+  text-shadow: 0 1px 6px var(--g-ink);
+  transition:
+    background-color var(--base) var(--ease),
+    color var(--base) var(--ease),
+    scale var(--fast) var(--ease);
+}
+
+.pill a:focus-visible {
+  border-radius: 99px;
+}
+
+.pill a:active {
+  scale: 0.96;
+}
+
+@media (hover: hover) {
+  .pill a:hover {
+    color: var(--p-fg);
+  }
+}
+
+.pill [data-set-lang] {
+  color: var(--p-off);
+}
+
+.pill [data-set-lang][aria-current] {
+  color: var(--p-fg);
+  font-weight: 700;
+}
+
+.nav .links {
+  grid-column: 2;
+}
+
+.nav .c-act {
+  grid-column: 3;
+  justify-self: end;
+}
+
+/* the lens: a second, smaller piece of glass inside each pill. It rests on the current item, lifts out of the
+   bar while it travels to another one and settles back into it, the way the selection moves in Apple's tab
+   bar. */
+.lens {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  left: 0;
+  width: 0;
+  height: var(--lh, 0px);
+  border-radius: 99px;
+  translate: 0 -50%;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.8;
+  background: var(--l-fill);
+  box-shadow:
+    inset 0 1.5px 1.5px -0.5px var(--g-in),
+    0 1px 3px rgba(7, 27, 46, 0.14),
+    0 8px 16px -8px rgba(7, 27, 46, 0.4);
+}
+
+.lens::after {
+  z-index: 0;
+}
+
+.lens.on {
+  opacity: 1;
+  scale: 1;
+}
+
+.lens.on.lift,
+.pill:has(a:active) .lens.on {
+  scale: 1.12 1.38;
+}
+
+.m .lens {
+  transition:
+    opacity var(--base) var(--ease),
+    scale 0.5s cubic-bezier(0.3, 1.4, 0.5, 1),
+    background-color var(--slow) var(--ease);
+}
+
+.lg .lens {
+  z-index: 2;
+}
+
+.pill a.lit {
+  color: var(--p-fg);
+}
+
+/* the hero's pill: larger, each way to reach him with its sign */
+.acts {
+  padding: 5px;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.acts a {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 13px 20px;
+}
+
+.ic {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.acts .short {
+  display: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .pill::before {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background: var(--p-bg);
+  }
+  .lens {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+}
+
+/* phone and tablet */
+@media (max-width: 900px) {
+  .acts .long {
+    display: none;
+  }
+  .acts .short {
+    display: inline;
+  }
+  .nav .links {
+    position: fixed;
+    left: 50%;
+    bottom: calc(14px + env(safe-area-inset-bottom));
+    translate: -50% 18px;
+    font-size: 0.86rem;
+    opacity: 0;
+    visibility: hidden;
+    transition-delay: 0s, 0s, 0s, 0s, 0s, var(--slow);
+  }
+  .nav.past .links,
+  .nav .links:focus-within {
+    translate: -50% 0;
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .nav.past .c-act {
+    translate: 0 -10px;
+    opacity: 0;
+    visibility: hidden;
+    transition-delay: 0s, 0s, 0s, 0s, 0s, var(--slow);
+  }
+  .nav.past .c-act:focus-within {
+    translate: 0 0;
+    opacity: 1;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+  .pill a {
+    padding: 13px 14px;
+  }
+  .acts {
+    display: flex;
+    justify-self: stretch;
+    font-size: 0.9rem;
+  }
+  .acts a {
+    flex: 1;
+    justify-content: center;
+    gap: 7px;
+    padding: 14px 6px;
+  }
+}
+
+@media (max-width: 360px) {
+  .pill a {
+    padding: 13px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill a:active {
+    scale: none;
+  }
+}
+
+@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
+  .nav .links {
+    translate: -50% 0;
+  }
+  .nav.past .c-act {
+    translate: none;
+  }
+}

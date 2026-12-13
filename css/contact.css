@@ -1,0 +1,214 @@
+/* Contact and footer: the sea of the first screen, in the evening. There the name goes under; here it comes
+   back up, behind the same sail */
+.contact {
+  position: relative;
+  margin-top: calc(-1 * var(--sheet));
+  border-radius: var(--sheet) var(--sheet) 0 0;
+  background: #0a2c48;
+  color: #fff;
+  padding-top: var(--sec);
+  overflow: clip;
+}
+
+.contact ::selection {
+  background: #fff;
+  color: var(--sea);
+}
+
+.contact h2 {
+  color: var(--gold);
+}
+
+.contact .wrap {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--s7) var(--s6);
+}
+
+.glance {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s5) var(--s6);
+}
+
+.glance dt {
+  color: var(--tint);
+  font-size: var(--t-small);
+  line-height: 1.4;
+}
+
+.glance dd {
+  margin-top: 2px;
+  font-weight: 500;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+/* the picture is the hero's, with the hero's boat cut out of it, so the name can stand between the two */
+.evening {
+  position: relative;
+  overflow: clip;
+  margin-top: calc(-1 * var(--lap));
+  aspect-ratio: 16/8.2;
+  --lap: 5vw;
+}
+
+.evening .shot {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 16/9;
+}
+
+/* the sea comes out of the blue on a soft curve, with no edge where it starts. It starts 7% down: the part
+   above is cut off while the picture is still enlarged (see .m .evening .shot) */
+.evening .shot:first-child {
+  --rise:
+    transparent 7%, rgba(0, 0, 0, 0.06) 14.3%, rgba(0, 0, 0, 0.22) 21.7%, rgba(0, 0, 0, 0.43) 29.1%,
+    rgba(0, 0, 0, 0.65) 36.4%, rgba(0, 0, 0, 0.84) 43.8%, rgba(0, 0, 0, 0.97) 51.1%, #000 56%;
+  -webkit-mask-image: linear-gradient(var(--rise));
+  mask-image: linear-gradient(var(--rise));
+}
+
+.evening img {
+  position: absolute;
+  inset: 0;
+}
+
+.evening .shot:first-child img {
+  filter: brightness(0.66) saturate(0.9) contrast(1.1);
+}
+
+.evening .shot:first-child::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(10, 44, 72, 0.6), rgba(7, 27, 46, 0.12) 50%, rgba(7, 27, 46, 0.72));
+}
+
+/* the last light is on the sail */
+.evening .shot:last-child img {
+  filter: brightness(0.86) sepia(0.28) saturate(1.25);
+}
+
+.evening .name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 25.6vw;
+  translate: 0 -50%;
+  text-align: center;
+  font-stretch: 125%;
+  font-weight: 700;
+  font-size: 19.4vw;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: #a5c8dc;
+  mix-blend-mode: screen;
+  white-space: nowrap;
+}
+
+/* the last bar stands on the water */
+.site-foot {
+  margin-top: -96px;
+  color: var(--foam);
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
+}
+
+.foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s4);
+  flex-wrap: wrap;
+  padding-top: var(--s4);
+}
+
+.foot small {
+  font-size: var(--t-small);
+}
+
+/* back to top: the navigation's glass, with its sign */
+.up {
+  font-size: 0.84rem;
+  font-weight: 500;
+}
+
+.up a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.up .ic {
+  width: 16px;
+  height: 16px;
+}
+
+/* motion: the name rises out of the sea as the page reaches its end, the way it went down at the top. --p, 0
+   to 1 */
+.m .evening .name {
+  translate: 0 calc(-50% + (1 - var(--p, 1)) * 11.2vw);
+  opacity: calc(0.1 + var(--p, 1) * 0.9);
+}
+
+.m .evening .shot {
+  transform-origin: 37% 60%;
+  scale: calc(1.12 - var(--p, 1) * 0.12);
+}
+
+/* phone and tablet */
+@media (max-width: 900px) {
+  /* the photo ends under the boat; the sea goes on as colour, and the last bar stands on it */
+  .evening {
+    aspect-ratio: 16/12.4;
+  }
+  .site-foot {
+    margin-top: calc(-170px - env(safe-area-inset-bottom));
+  }
+  /* here the blue goes on below the sea, so the sea goes back into it the same way, and darkens towards that
+     blue and no further */
+  .evening .shot:first-child {
+    --fall:
+      #000 62%, rgba(0, 0, 0, 0.94) 67.4%, rgba(0, 0, 0, 0.78) 72.8%, rgba(0, 0, 0, 0.57) 78.2%,
+      rgba(0, 0, 0, 0.35) 83.6%, rgba(0, 0, 0, 0.16) 89%, rgba(0, 0, 0, 0.03) 94.4%, transparent 98%;
+    -webkit-mask-image: linear-gradient(var(--rise), var(--fall));
+    mask-image: linear-gradient(var(--rise), var(--fall));
+  }
+  .evening .shot:first-child::after {
+    background: linear-gradient(rgba(10, 44, 72, 0.6), rgba(10, 44, 72, 0.12) 50%, rgba(10, 44, 72, 0.8));
+  }
+}
+
+@media (max-width: 600px) {
+  .evening {
+    aspect-ratio: 1064/1560;
+    --lap: 24vw;
+  }
+  .evening .shot {
+    aspect-ratio: 1064/1152;
+  }
+  .evening .name {
+    font-stretch: 62%;
+    font-weight: 800;
+    font-size: 36.4vw;
+    letter-spacing: -0.02em;
+    top: 50vw;
+  }
+}
+
+/* wide */
+@media (min-width: 901px) {
+  .contact .wrap {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    row-gap: var(--s8);
+  }
+  .glance {
+    grid-column: 1/-1;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .site-foot {
+    padding-bottom: 28px;
+  }
+}
