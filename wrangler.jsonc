@@ -3,6 +3,6 @@
   "name": "mattiasaggin",
   "compatibility_date": "2026-07-01",
   "assets": { "directory": ".", "not_found_handling": "none" },
-  "workers_dev": true,
+  "workers_dev": false,
   "preview_urls": false
 }
