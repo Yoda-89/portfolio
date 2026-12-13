@@ -1,0 +1,8 @@
+{
+  // Cloudflare Workers: this folder is the site, served as it is
+  "name": "mattiasaggin",
+  "compatibility_date": "2026-07-01",
+  "assets": { "directory": ".", "not_found_handling": "none" },
+  "workers_dev": true,
+  "preview_urls": false
+}
