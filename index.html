@@ -21,12 +21,12 @@
 <link rel="icon" href="media/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="media/icon-180.png">
 <!-- Language: the plain address always opens in English, ?lang=it in Italian; no choice is remembered. Runs before first paint.
-     Motion (html.m) is on unless the visitor's system asks for reduced motion (?motion=off shows that version). -->
+     Motion (html.m) is always on, whatever the system's reduced-motion setting says (?motion=off shows the page without it). -->
 <script>
 (() => {
   const html = document.documentElement, query = new URLSearchParams(location.search);
   if (query.get('lang') === 'it') html.lang = 'it';
-  if (matchMedia('(prefers-reduced-motion: no-preference)').matches && query.get('motion') !== 'off') html.classList.add('m');
+  if (query.get('motion') !== 'off') html.classList.add('m');
 })();
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">

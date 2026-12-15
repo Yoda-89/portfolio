@@ -303,18 +303,3 @@
     padding: 13px 10px;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .pill a:active {
-    scale: none;
-  }
-}
-
-@media (max-width: 900px) and (prefers-reduced-motion: reduce) {
-  .nav .links {
-    translate: -50% 0;
-  }
-  .nav.past .c-act {
-    translate: none;
-  }
-}

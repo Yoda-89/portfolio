@@ -1,4 +1,4 @@
-/* Motion: what the scroll moves. Only with html.m (no reduced-motion preference); without it the page is
+/* Motion: what the scroll moves. Only with html.m (always, unless ?motion=off); without it the page is
    complete as it is. A smoothed scroll position, --p from 0 to 1, is written on a few elements and the
    stylesheets turn it into movement. */
 (() => {
@@ -149,6 +149,10 @@
   const frame = (now) => {
     raf = 0;
     // ≈95 ms to catch up: wheel ticks become one movement
+    // a row jumped over (link, End key) never crosses the observers' lines: it plays in as soon as it is above
+    rows.forEach((li) => {
+      if (li.classList.contains('wait') && li.getBoundingClientRect().bottom < 0) li.classList.remove('wait', 'out');
+    });
     const h = innerHeight,
       k = 1 - Math.exp(-Math.min(250, now - then || 16) / 95);
     then = now;
